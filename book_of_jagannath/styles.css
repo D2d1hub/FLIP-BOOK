@@ -1,0 +1,273 @@
+/* Global Styles */
+:root {
+    --primary-color: #d35400;
+    --secondary-color: #2c3e50;
+    --text-color: #333;
+    --bg-color: #222;
+    /* Dark background for the scene */
+    --paper-color: #fdfbf7;
+    /* Slightly warm paper */
+    --font-serif: 'Merriweather', 'Georgia', serif;
+    --font-sans: 'Inter', 'Helvetica Neue', sans-serif;
+    --book-width: 400px;
+    --book-height: 600px;
+}
+
+body {
+    font-family: var(--font-serif);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Scene & Book */
+.scene {
+    width: calc(var(--book-width) * 2);
+    /* Two pages wide */
+    height: var(--book-height);
+    perspective: 1500px;
+    margin-top: 20px;
+}
+
+.book {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+/* Page Structure */
+.page {
+    width: var(--book-width);
+    height: var(--book-height);
+    position: absolute;
+    top: 0;
+    right: 0;
+    /* All pages start on the right */
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+    cursor: pointer;
+}
+
+.page.flipped {
+    transform: rotateY(-180deg);
+}
+
+/* Front & Back Faces */
+.front,
+.back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: var(--paper-color);
+    backface-visibility: hidden;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* Hide overflow content */
+}
+
+.front {
+    z-index: 2;
+    border-radius: 0 5px 5px 0;
+    background: linear-gradient(to right, #e3e0dc 0%, #fdfbf7 10%);
+}
+
+.back {
+    transform: rotateY(180deg);
+    z-index: 1;
+    border-radius: 5px 0 0 5px;
+    background: linear-gradient(to left, #e3e0dc 0%, #fdfbf7 10%);
+}
+
+/* Content Styling */
+.page-content {
+    padding: 40px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.cover-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: #2c3e50;
+    /* Dark cover */
+    color: #fff;
+    padding: 20px;
+}
+
+.cover-content {
+    border: 2px solid #d35400;
+    padding: 20px;
+    height: 90%;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.cover-image {
+    width: 80%;
+    border-radius: 50%;
+    border: 4px solid #d35400;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.book-title {
+    font-family: var(--font-sans);
+    font-size: 2rem;
+    color: #d35400;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.book-subtitle {
+    font-size: 1rem;
+    color: #ccc;
+    font-style: italic;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-sans);
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 1.8rem;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+    margin-top: 1em;
+}
+
+.chapter-subtitle {
+    font-size: 0.6em;
+    color: #555;
+    font-weight: normal;
+    display: block;
+}
+
+p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-align: justify;
+    margin-bottom: 1em;
+}
+
+.drop-cap::first-letter {
+    font-size: 3rem;
+    float: left;
+    margin-right: 8px;
+    line-height: 0.8;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.chapter-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin: 10px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.image-caption {
+    font-size: 0.8rem;
+    color: #777;
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.page-number {
+    margin-top: auto;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #999;
+    padding-top: 10px;
+}
+
+.toc {
+    list-style: none;
+    padding: 0;
+}
+
+.toc li {
+    margin-bottom: 15px;
+    border-bottom: 1px dotted #ccc;
+    padding-bottom: 5px;
+}
+
+.end-mark {
+    text-align: center;
+    font-style: italic;
+    color: var(--primary-color);
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* Controls */
+.controls {
+    margin-top: 20px;
+    z-index: 100;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 0 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #a04000;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .scene {
+        width: var(--book-width);
+        /* Single page view */
+    }
+
+    .page {
+        position: absolute;
+        /* Stack them */
+    }
+
+    /* On mobile, we might need a different approach or just accept the 3D flip might look a bit weird if not centered */
+    /* For simplicity, we keep the 3D effect but center the book */
+}
